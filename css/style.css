@@ -69,6 +69,65 @@ h2 { margin: 0 0 1.5rem; color: #475569; font-size: clamp(1.6rem, 4vw, 2.35rem);
 h3 { margin: .7rem 0 .5rem; font-size: 1.1rem; }
 .mini-card p { margin: 0; color: var(--muted); font-size: .94rem; }
 
+.event-filter-buttons, .event-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.event-filter-buttons button {
+  padding: .4rem .8rem;
+  border: 1px solid #94a3b8;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.event-filter-buttons button:hover { border-color: var(--ink); }
+.event-filter-buttons button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--white);
+}
+.event-filter-buttons button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.event-filter-note, .event-filter-status { margin: .6rem 0 0; color: var(--muted); font-size: .875rem; }
+.event-filter-status:empty { margin: 0; }
+
+.event-list {
+  margin: .75rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.event-list > li:not([hidden]) {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: .9rem 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.event-list time { color: var(--muted); font-size: .94rem; font-weight: 400; }
+.event-list a { text-underline-offset: .2em; }
+.event-list a:hover { text-decoration-color: var(--yellow-deep); }
+.event-organizer { margin: 0; color: var(--muted); font-size: .875rem; font-weight: 400; }
+.event-upcoming { margin: 0; color: #a16207; font-size: .875rem; }
+.event-tags { margin-top: .3rem; }
+.event-tags span {
+  padding: .05rem .6rem;
+  border-radius: 999px;
+  background: var(--yellow-soft);
+  color: var(--ink);
+  font-size: .8rem;
+  font-weight: 400;
+}
+
 .link-list { display: grid; gap: .75rem; margin: 2rem 0 3rem; }
 .link-card {
   display: flex;
@@ -95,5 +154,6 @@ footer a { text-decoration: none; }
   .hero { padding: 4.5rem 0; }
   .section { padding: 2.5rem 0; }
   .grid { grid-template-columns: 1fr; }
+  .event-list > li:not([hidden]) { grid-template-columns: 1fr; gap: .2rem; }
   .link-card, .footer-inner { align-items: flex-start; flex-direction: column; }
 }
